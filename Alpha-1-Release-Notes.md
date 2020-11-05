@@ -24,7 +24,7 @@
 - **Request taxi**: will provide real taxi instructions to the departure runway
 - **Holding short**: if you have to cross a runway, hold short and select the corresponding transmission from the menu ("ATC ACTIONS > HOLDING SHORT RWY NN"). The menu will contain an option for every runway in the airport.
 - **Handoff to Tower**: when you get close to the designated holding point for departure, GND will issue an instruction to contact TWR. If not (GND was talking to another aircraft), transmit the "holding short..." as explained above, and you will be instructed to contact TWR.
-- **Checking in with Tower**: in this version, do NOT check in with the Tower until you are the first in line holding short of the departure runway (it will confuse the TWR and it will think you are the next for departure). 
+- **Checking in with Tower**: in this version, do NOT check in with the Tower until you are the first in line holding short of the departure runway (otherwise, it will confuse the TWR and it will think you are the next for departure). 
 - After checking in with the Tower, follow its instructions and clearances
 - Have a nice flight :)
 
