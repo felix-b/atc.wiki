@@ -1,16 +1,73 @@
-## What to expect
+## In this release
 
-- Requirements: Windows 10 (7+ should be OK but not tested), X-Plane 11.50
-- Scenario: basics of IFR/airline operations at the user's departure airport (from cold & dark to takeoff)
+The Alpha 1 release partially covers the basics of IFR/airline operations at the user's departure airport (from cold & dark to takeoff)
 
-#### Getting started
+## Getting Started
 
-- Download and install the plugin [as explained here](https://github.com/felix-b/atc#getting-started).
-- Start flight at a gate in a towered airport that has WED taxiways 
+### Requirements
+
+- Windows 10 (7+ should be OK but not tested)
+- X-Plane 11.50
+
+### Installation
+
+AT&C plugin is available for download as a zip archive:
+
+- **Current official release (Alpha 1) is available on the download page at X-Plane.org (TODO: provide a link)**.
+- In addition, the latest fixes and enhancements (not thoroughly tested!) are available as the "bleeding edge" builds - [here is how to get the latest one](https://github.com/felix-b/atc#getting-started).
+
+Once you downloaded a .zip file, follow these instructions:
+
+1. Make sure X-Plane is not running
+1. Unpack the .zip archive under the X-Plane **plugins** folder. Your resulting directory structure should be like this:
+   ```
+   X-Plane 11
+     |
+     +-- Resources
+           |
+           +-- plugins
+                 |
+                 +-- airTrafficAndControl
+                       |
+                       +-- 64
+                       +-- Resources
+                       +-- speech
+                       +-- sounds
+   ```
+1. Start X-Plane
+
+## How to Use
+
+- Start flight at a gate in a towered airport with CLR/DEL, GND, and TWR frequencies, and WED taxiways
   - Starting cold & dark is recommended for the complete experience 
   - If it doesn't work at your favorite airport, try one of these: KJFK, YBBN, KMIA, KORD, KSEA
 
-#### User's flight
+- File flight plan
+  - Go to Menu > Plugins > Air Traffic & Control > ATC Actions > File Flight Plan
+  - The drop-down menu will show files in the `X-Plane 11/Output/FMS Plans` folder
+  - If you don't have your flight plan file yet, you can enter it in GPS/FMC of your aircraft, then save
+  - A newly saved file won't show in the flight plans dropdown automatically. For that, choose the "**(Refresh list)**" option first, then open the dropdown again.
+  - If you fly Zibo, you can use the "Flight No" field in the FMC to let AT&C identify your airline. For that, enter a flight number in the format `NNN***` where `NNN` is 3-letter ICAO code of the desired airline (e.g. QFA for Qantas), and `***` is anything else. Make sure that .fmx format is configured, and save the flight plan, then file it as explained above. 
+  - The plugin will display a message box with your callsign for the flight. If the airline cannot be detected (always for .fms files), the default callsign will be "United 737". This limitation will be removed in next releases - it will be possible to enter these values in a form.
+
+## How to Give Feedback
+
+### If you found a bug
+
+- **Please first look through the Limitations section**, it can be that the problem is a known issue for this release
+- **Send bug reports through the [X-Plane.org forum](https://forums.x-plane.org/) in PM to [felix-b](https://forums.x-plane.org/index.php?/profile/935501-felix-b/) or [togfox](https://forums.x-plane.org/index.php?/profile/192883-togfox/). To make the report helpful, please include all of the following:**
+  - The Log.txt file from the X-Plane folder. *Note that this file is overwritten every time you launch X-Plane*
+  - Steps to reproduce: what you've been doing when you encountered the bug
+  - Expected behavior: what the plugin was expected to do
+  - Actual behavior: what happened instead
+
+### Any feedback is appreciated!
+
+Talk to us in the **[AT&C thread at X-Plane.org forum](https://forums.x-plane.org/index.php?/forums/topic/224703-air-traffic-control-plugin-aka-developing-a-comprehensive-atc/)**.
+
+## What should work
+
+### User's flight
 
 - **Filing flight plan** from an .fms or .fmx file in X-Plane's `Outputs/FMS Plans` directory
   - If filing an .fmx flight plan (which is Zibo-specific format), and the plan specifies flight number in the format `ABCnnnnn` where `ABC` is an ICAO airline code (and `nnnnn` is anything else), the plugin will pick the correct airline callsign for the flight. For example, flight no. `QFA737` will get callsign `Quantas 737`.
@@ -28,7 +85,7 @@
 - After checking in with the Tower, follow its instructions and clearances
 - Have a nice flight :)
 
-#### AI traffic
+### AI traffic
 
 - **When the flight starts**, the AI aircraft should park at random gates at the airport. 
 - **The default load factor** is 70%.
@@ -40,7 +97,7 @@
   - the AI aircraft will always give way to your aircraft. 
   - AI aircraft will attempt to resolve conflicts between them by themselves (GND doesn't help them yet); sometimes it will succeed.
 
-#### ATC
+### ATC
 
 - This version includes CLR/DEL, GND, and TWR controllers at the user's departure airport
 - Radio transmissions should be heard when the radios are powered on, and COM1 is tuned to airport CLR/DEL, GND, or TWR frequency.
@@ -56,7 +113,7 @@
   - coordinates with TWR when clearing to cross the active runways
   - hands off departures to TWR when in close proximity to the departure holding point
 - **TWR**:
-  - selects the active runways as follows:
+  - selects the active runways by simplistic/demo logic:
     - if parallel runways exist, it picks one runway for departures and up to 2 runways for arrivals
     - it picks the longest runways (if parallel runways exist, it picks the group with the greatest average length)
   - ensures runway separation:
