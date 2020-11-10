@@ -56,14 +56,35 @@ Once you downloaded a .zip file, follow these instructions:
    - Tune COM1 to Clearance Delivery frequency at your airport. You can also do that from the plugin menu: Menu > Plugins > Air Traffic & Control > COM1 *ICAO* CLR/DEL, where *ICAO* is your airport code.
    - Wait at least 10 seconds to make sure no conversation is going on the frequency. In this version, when you tune to a frequency, you won't hear the transmission that's in the middle at that moment - you'll hear starting from with the next transmission.
    - Transmit your request through the menu: Menu > Plugins > Air Traffic & Control > ATC Actions > To CLR/DEL: Request IFR clearance.
-   - The rest of the conversation will be handled for you
+   - The conversation will be handled for you
 
 1. **Request push and start**
 
    - When ready to push, tune COM1 to Ground frequency at your airport, or Menu > Plugins > Air Traffic & Control > COM1 *ICAO* GND
    - Wait for your turn to talk, then transmit your request: Menu > Plugins > Air Traffic & Control > ATC Actions > To GND: Request push and start.
-   - The rest of the conversation will be handled for you
+   - The conversation will be handled for you
    - Note that push instructions are a mockup in this version
+   - Perform push as you normally do (for example, using BetterPushback or the default ground handling window)
+
+1. **Request taxi**
+
+   - When ready to taxi, make sure COM1 is tuned to Ground
+   - It can be helpful to have the airport chart in front of you (for example, using AviTab plugin), before you listen to your taxi route 
+   - Wait for your turn to talk, then transmit your request: Menu > Plugins > Air Traffic & Control > ATC Actions > To GND: Request taxi.
+   - The conversation will be handled for you
+   - The taxi route is real (although in this version it lacks "hold short" instructions)
+
+1. **Handoff to Tower**
+
+   - Make sure you stay on the Ground frequency while taxiing
+   - When you're in close proximity to the departure holding point, the Ground will instruct you to contact Tower
+   - Tune COM1 to Tower frequency, or use Menu > Plugins > Air Traffic & Control > COM1 *ICAO* TWR
+   - Do NOT check in with the Tower yet! Not before you're the first in line for departure. (In this version, when you check in with the Tower, it thinks you are the next for departure). 
+
+1. **Check In with Tower**
+   - Once you're the first in line, wait for your turn to talk, then transmit your request: Menu > Plugins > Air Traffic & Control > ATC Actions > To TWR: Check in with tower.
+   - The conversation will be handled for you
+   - From this point on, stay on the Tower frequency, and comply with controller's requests.
 
 ## How to Give Feedback
 
@@ -140,5 +161,43 @@ Talk to us in the **[AT&C thread at X-Plane.org forum](https://forums.x-plane.or
 
 ## Limitations
 
-- (To be defined)
+These are known limitations of the Alpha 1 release. All of them are in our roadmap.
+
+#### Operations
+
+- No VFR or GA operations
+- Limited to user's departure airport (no en-route traffic/ATC; no traffic/ATC at destination airport)
+- Non-towered airports are not supported
+- Airports that don't have all three of CLR/DEL, GND, and TWR frequencies are not supported
+- Custom scenery for airports is ignored (only the default apt.dat is loaded)
+
+#### User flight
+
+- No speech recognition
+- No convenient UI for browsing communications transcript and selecting responses
+- If the user's pilot workflow is confused, there is no way back
+- Text-to-speech: only one male and one female voices are in use
+- Text-to-speech: when tuning COM1 to a new frequency, current transmission on that frequency is not heard
+- COM2 is not supported
+
+#### ATC
+
+- CLR/DEL controller provides mockup clearances to AI aircraft
+- GND controller provides mockup push instructions
+- GND controller doesn't include "hold short" in taxi instructions
+- GND controller provides no conflict resolution for taxiing aircraft
+- TWR controller doesn't take wake turbulence into account
+- TWR controller doesn't select active runways according to the winds and the airport flows
+- TWR controller assigns mockup initial headings to departing aircraft
+
+#### AI Traffic
+
+- AI traffic is limited to Boeing 737-800
+- Only few airlines are simulated by AI traffic
+- AI pilots don't support the go-around request
+- Arriving AI aircraft that received no landing clearance will still land, then excurse the runway and go away from the airport
+- Taxi is unrealistic; sometimes AI planes go crazy during taxi turns
+- No real airline schedules
+- The demo schedules have fixed intervals and stop after a while (when all the inbound aircraft are landed and parked)
+
 
