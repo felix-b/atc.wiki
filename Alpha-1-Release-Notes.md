@@ -38,17 +38,32 @@ Once you downloaded a .zip file, follow these instructions:
 
 ## How to Use
 
-- Start flight at a gate in a towered airport with CLR/DEL, GND, and TWR frequencies, and WED taxiways
-  - Starting cold & dark is recommended for the complete experience 
-  - If it doesn't work at your favorite airport, try one of these: KJFK, YBBN, KMIA, KORD, KSEA
+1. **Start flight** at a gate in a towered airport with CLR/DEL, GND, and TWR frequencies, and WED taxiways
+   - Starting cold & dark is recommended for the complete experience 
+   - If it doesn't work at your favorite airport, try one of these: KJFK, YBBN, KMIA, KORD, KSEA
 
-- File flight plan
-  - Go to Menu > Plugins > Air Traffic & Control > ATC Actions > File Flight Plan
-  - The drop-down menu will show files in the `X-Plane 11/Output/FMS Plans` folder
-  - If you don't have your flight plan file yet, you can enter it in GPS/FMC of your aircraft, then save
-  - A newly saved file won't show in the flight plans dropdown automatically. For that, choose the "**(Refresh list)**" option first, then open the dropdown again.
-  - If you fly Zibo, you can use the "Flight No" field in the FMC to let AT&C identify your airline. For that, enter a flight number in the format `NNN***` where `NNN` is 3-letter ICAO code of the desired airline (e.g. QFA for Qantas), and `***` is anything else. Make sure that .fmx format is configured, and save the flight plan, then file it as explained above. 
-  - The plugin will display a message box with your callsign for the flight. If the airline cannot be detected (always for .fms files), the default callsign will be "United 737". This limitation will be removed in next releases - it will be possible to enter these values in a form.
+1. **File flight plan**
+   - Go to Menu > Plugins > Air Traffic & Control > ATC Actions > File Flight Plan
+   - The drop-down menu will show files in the `X-Plane 11/Output/FMS Plans` folder
+   - If you don't have your flight plan file yet, you can enter it in GPS/FMC of your aircraft, then save
+   - A newly saved file won't show in the flight plans dropdown automatically. For that, choose the "**(Refresh list)**" option first, then open the dropdown again.
+   - If you fly Zibo, you can use the "Flight No" field in the FMC to let AT&C identify your airline. For that, enter a flight number in the format `NNN***` where `NNN` is 3-letter ICAO code of the desired airline and `***` is anything else. For example, flight no. `QFA1234` will get call sign `Quantas 1234`. Make sure that .fmx format is configured, and save the flight plan, then file it as explained above. 
+   - The plugin will display a message box with your callsign for the flight. If the airline cannot be detected, the default callsign will be "United 737". This limitation will be removed in next releases - it will be possible to enter these values in a form.
+
+1. **Request IFR clearance**
+
+   - Make sure your aircraft avionics/radios are powered up
+   - Tune COM1 to Clearance Delivery frequency at your airport. You can also do that from the plugin menu: Menu > Plugins > Air Traffic & Control > COM1 *ICAO* CLR/DEL, where *ICAO* is your airport code.
+   - Wait at least 10 seconds to make sure no conversation is going on the frequency. In this version, when you tune to a frequency, you won't hear the transmission that's in the middle at that moment - you'll hear starting from with the next transmission.
+   - Transmit your request through the menu: Menu > Plugins > Air Traffic & Control > ATC Actions > To CLR/DEL: Request IFR clearance.
+   - The rest of the conversation will be handled for you
+
+1. **Request push and start**
+
+   - When ready to push, tune COM1 to Ground frequency at your airport, or Menu > Plugins > Air Traffic & Control > COM1 *ICAO* GND
+   - Wait for your turn to talk, then transmit your request: Menu > Plugins > Air Traffic & Control > ATC Actions > To GND: Request push and start.
+   - The rest of the conversation will be handled for you
+   - Note that push instructions are a mockup in this version
 
 ## How to Give Feedback
 
