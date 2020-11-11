@@ -85,7 +85,7 @@ Once you downloaded the .zip file, follow these instructions:
    - Stop at the hold short bars and make sure you're on the Ground frequency
    - Wait for your turn to talk, then transmit your report: Menu > Plugins > Air Traffic & Control > ATC Actions > To GND: Holding short RWY *NNN*. The dropdown menu will have an option for every runway in the airport - pick the correct one.
    - The conversation will be handled for you.
-   - If you were instructed to hold position, you'll be cleared to cross at a later moment - wait for the clearance (the conversation will be handled for you).
+   - If you were instructed to hold position, you'll be cleared to cross at a later moment - stay on the Ground frequency and wait for the clearance (the conversation will be handled for you).
 
 1. **Handoff to Tower**
 
@@ -209,6 +209,7 @@ These are known limitations of the Alpha 1 release. All of them are in our roadm
 - TWR controller doesn't take wake turbulence into account
 - TWR controller select active runways according to simplistic length criteria and not according to the WED rules for the airport (winds, noise abutment procedures, and airport flows aren't taken into account).
 - TWR controller assigns round-robin initial headings to departing aircraft, regardless of their departure procedures
+- Multiple frequencies per controller position are not supported (e.g. "GND 118.3 north to 09/27, 121.5 south to 09/27")
 
 #### AI Traffic
 
