@@ -186,10 +186,12 @@ These are known limitations of the Alpha 1 release. All of them are in our roadm
 
 - No VFR or GA operations
 - Limited to user's departure airport (no en-route traffic/ATC; no traffic/ATC at destination airport)
-- Flight s
+- User must start a flight at a gate at an airport, or the ATC won't pick it (starting at a runway or an approach is not supported)
 - Non-towered airports are not supported
 - Airports that don't have all three of CLR/DEL, GND, and TWR frequencies are not supported
 - Custom scenery for airports is ignored (only the default apt.dat is loaded)
+- No weather
+- No ATIS
 
 #### User flight
 
@@ -224,4 +226,4 @@ These are known limitations of the Alpha 1 release. All of them are in our roadm
 - No real airline schedules
 - The demo schedules have fixed intervals and stop after a while (when all the inbound aircraft are landed and parked) - no turnaround happens.
 
-We will continue maintaining this list and listing newly discovered issues.
+We will continue maintaining and extending this list with the newly discovered issues.
