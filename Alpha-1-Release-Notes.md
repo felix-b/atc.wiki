@@ -213,6 +213,8 @@ These are known limitations of the Alpha 1 release. All of them are in our roadm
 - TWR controller select active runways according to simplistic length criteria and not according to the WED rules for the airport (winds, noise abutment procedures, and airport flows aren't taken into account).
 - TWR controller assigns round-robin initial headings to departing aircraft, regardless of their departure procedures
 - Multiple frequencies per controller position are not supported (e.g. "GND 118.3 north to 09/27, 121.5 south to 09/27")
+- Phraseology is incorrect at some phrases (e.g. pilot says "Roger" when handed off to another controller, without reading the new frequency back)
+- AI speech is not randomized, and thus sounds robotic (same phrases repeated over)
 
 #### AI Traffic
 
