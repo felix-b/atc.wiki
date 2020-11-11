@@ -7,6 +7,7 @@ This release features:
 - AI aircraft departing and landing
 - finding shortest taxi paths by Ground controller
 - proper runway separation performed by Tower (a.k.a. local controller).
+- user interaction with ATC from cold & dark to takeoff
 
 ## Getting Started
 
