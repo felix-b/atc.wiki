@@ -186,6 +186,7 @@ These are known limitations of the Alpha 1 release. All of them are in our roadm
 
 - No VFR or GA operations
 - Limited to user's departure airport (no en-route traffic/ATC; no traffic/ATC at destination airport)
+- Flight s
 - Non-towered airports are not supported
 - Airports that don't have all three of CLR/DEL, GND, and TWR frequencies are not supported
 - Custom scenery for airports is ignored (only the default apt.dat is loaded)
