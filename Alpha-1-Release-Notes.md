@@ -9,6 +9,11 @@ The Alpha 1 release partially covers the basics of IFR/airline operations at the
 - Windows 10 (7+ should be OK but not tested)
 - X-Plane 11.50
 
+#### MacOS and Linux
+
+- MacOS users: the MacOS build is broken in this release, we'll fix it for the next one.
+- Linux users: the plugin is designed to work on Linux, but that was never tested, and limitations are probable. We'll get to Linux at a later moment. 
+
 ### Installation
 
 AT&C plugin is available for download as a zip archive:
@@ -16,10 +21,10 @@ AT&C plugin is available for download as a zip archive:
 - **Current official release (Alpha 1) is available on the download page at X-Plane.org (TODO: provide a link)**.
 - In addition, the latest fixes and enhancements (not thoroughly tested!) are available as the "bleeding edge" builds - [here is how to get the latest one](https://github.com/felix-b/atc#getting-started).
 
-Once you downloaded a .zip file, follow these instructions:
+Once you downloaded the .zip file, follow these instructions:
 
 1. Make sure X-Plane is not running
-1. Unpack the .zip archive under the X-Plane **plugins** folder. Your resulting directory structure should be like this:
+1. Unpack the .zip archive so that the **airTrafficAndControl** folder from the archive goes under the X-Plane **plugins** folder. Your resulting directory structure should be like this:
    ```
    X-Plane 11
      |
@@ -47,7 +52,7 @@ Once you downloaded a .zip file, follow these instructions:
    - The drop-down menu will show files in the `X-Plane 11/Output/FMS Plans` folder
    - If you don't have your flight plan file yet, you can enter it in GPS/FMC of your aircraft, then save
    - A newly saved file won't show in the flight plans dropdown automatically. For that, choose the "**(Refresh list)**" option first, then open the dropdown again.
-   - If you fly Zibo, you can use the "Flight No" field in the FMC to let AT&C identify your airline. For that, enter a flight number in the format `NNN***` where `NNN` is 3-letter ICAO code of the desired airline and `***` is anything else. For example, flight no. `QFA1234` will get call sign `Quantas 1234`. Make sure that .fmx format is configured, and save the flight plan, then file it as explained above. 
+   - If you fly Zibo, you can use the "Flight No" field in the FMC to let AT&C identify your airline. For that, enter a flight number in the format `NNN***` where `NNN` is 3-letter ICAO code of the desired airline and `***` is anything else. For example, flight no. `QFA1234` will get call sign `Qantas 1234`. Make sure that .fmx format is configured, and save the flight plan, then file it as explained above. 
    - The plugin will display a message box with your callsign for the flight. If the airline cannot be detected, the default callsign will be "United 737". This limitation will be removed in next releases - it will be possible to enter these values in a form.
 
 1. **Request IFR clearance**
@@ -72,25 +77,39 @@ Once you downloaded a .zip file, follow these instructions:
    - It can be helpful to have the airport chart in front of you (for example, using AviTab plugin), before you listen to your taxi route 
    - Wait for your turn to talk, then transmit your request: Menu > Plugins > Air Traffic & Control > ATC Actions > To GND: Request taxi.
    - The conversation will be handled for you
-   - The taxi route is real (although in this version it lacks "hold short" instructions)
+   - You will be given a real taxi route, although the instructions may have some quirks in this version
+   - Stay on the Ground frequency while taxiing
+
+1. **Cross a runway (if your taxi route includes that)**
+
+   - Stop at the hold short bars and make sure you're on the Ground frequency
+   - Wait for your turn to talk, then transmit your report: Menu > Plugins > Air Traffic & Control > ATC Actions > To GND: Holding short RWY *NNN*. The dropdown menu will have an option for every runway in the airport - pick the correct one.
+   - The conversation will be handled for you.
+   - If you were instructed to hold position, you'll be cleared to cross at a later moment - wait for the clearance (the conversation will be handled for you).
 
 1. **Handoff to Tower**
 
-   - Make sure you stay on the Ground frequency while taxiing
    - When you're in close proximity to the departure holding point, the Ground will instruct you to contact Tower
+   - If that didn't happen (the holding point is far from the threshold, or Ground was talking to another aircraft): report you're holding short of the departure runway, as explained above. In response, the Ground will instruct you to contact Tower.
    - Tune COM1 to Tower frequency, or use Menu > Plugins > Air Traffic & Control > COM1 *ICAO* TWR
    - Do NOT check in with the Tower yet! Not before you're the first in line for departure. (In this version, when you check in with the Tower, it thinks you are the next for departure). 
 
 1. **Check In with Tower**
    - Once you're the first in line, wait for your turn to talk, then transmit your request: Menu > Plugins > Air Traffic & Control > ATC Actions > To TWR: Check in with tower.
    - The conversation will be handled for you
-   - From this point on, stay on the Tower frequency, and comply with controller's requests.
+   - From this point on, stay on the Tower frequency, and comply with TWR controller's requests.
+
+1. **The most important - enjoy your flight :)**
+
+### How to tune the speed of speech
+
+On Windows, the actual speed of the speech depends on a global setting. If the speech rate is too slow or too fast, it can be adjusted through Control Panel > search for "Speech" > Text-to-Speech Settings.
 
 ## How to Give Feedback
 
 ### If you found a bug
 
-- **Please first look through the Limitations section**, it can be that the problem is a known issue for this release
+- **Please first look through the [Limitations section](#limitations)**, it can be that the problem is a known issue for this release
 - **Send bug reports through the [X-Plane.org forum](https://forums.x-plane.org/) in PM to [felix-b](https://forums.x-plane.org/index.php?/profile/935501-felix-b/) or [togfox](https://forums.x-plane.org/index.php?/profile/192883-togfox/). To make the report helpful, please include all of the following:**
   - The Log.txt file from the X-Plane folder. *Note that this file is overwritten every time you launch X-Plane*
   - Steps to reproduce: what you've been doing when you encountered the bug
@@ -175,9 +194,9 @@ These are known limitations of the Alpha 1 release. All of them are in our roadm
 
 - No speech recognition
 - No convenient UI for browsing communications transcript and selecting responses
-- If the user's pilot workflow is confused, there is no way back
-- Text-to-speech: only one male and one female voices are in use
-- Text-to-speech: when tuning COM1 to a new frequency, current transmission on that frequency is not heard
+- If the user's pilot workflow is confused by an unexpected sequence of actions, there is no way back
+- Text-to-speech: the plugin simulates unique voices based on only one male and one female voice, even though your machine may have more voices installed
+- Text-to-speech: when tuning COM1 to a new frequency, the current transmission on that frequency is not heard
 - COM2 is not supported
 
 #### ATC
@@ -186,18 +205,21 @@ These are known limitations of the Alpha 1 release. All of them are in our roadm
 - GND controller provides mockup push instructions
 - GND controller doesn't include "hold short" in taxi instructions
 - GND controller provides no conflict resolution for taxiing aircraft
+- GND controller's taxi instructions sometimes include words spelled with phonetic alphabet (e.g. "ramp" -> Romeo Alpha Mike Papa).
 - TWR controller doesn't take wake turbulence into account
-- TWR controller doesn't select active runways according to the winds and the airport flows
-- TWR controller assigns mockup initial headings to departing aircraft
+- TWR controller select active runways according to simplistic length criteria and not according to the WED rules for the airport (winds, noise abutment procedures, and airport flows aren't taken into account).
+- TWR controller assigns round-robin initial headings to departing aircraft, regardless of their departure procedures
 
 #### AI Traffic
 
 - AI traffic is limited to Boeing 737-800
-- Only few airlines are simulated by AI traffic
+- Only few airlines are present
 - AI pilots don't support the go-around request
 - Arriving AI aircraft that received no landing clearance will still land, then excurse the runway and go away from the airport
 - Taxi is unrealistic; sometimes AI planes go crazy during taxi turns
+- Sometimes two taxiing AI aircraft get too close to each other
+- When arriving and departing AI aircraft meet head-on on a taxiway, the arriving aircraft will taxi through the departing aircraft.
 - No real airline schedules
-- The demo schedules have fixed intervals and stop after a while (when all the inbound aircraft are landed and parked)
+- The demo schedules have fixed intervals and stop after a while (when all the inbound aircraft are landed and parked) - no turnaround happens.
 
-
+We will continue maintaining this list and listing newly discovered issues.
