@@ -1,6 +1,12 @@
 ## In this release
 
-The Alpha 1 release partially covers the basics of IFR/airline operations at the user's departure airport (from cold & dark to takeoff)
+The Alpha 1 release partially covers the basics of IFR/airline operations at the user's departure airport (from cold & dark to takeoff).
+
+This release features:
+- AI pilots/controllers chatter
+- AI aircraft departing and landing
+- finding shortest taxi paths by Ground controller
+- proper runway separation performed by Tower (a.k.a. local controller).
 
 ## Getting Started
 
