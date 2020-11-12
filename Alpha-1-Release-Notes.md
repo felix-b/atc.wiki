@@ -189,11 +189,6 @@ Talk to us in the **[AT&C thread at X-Plane.org forum](https://forums.x-plane.or
 
 These are known limitations of the Alpha 1 release. All of them are in our roadmap.
 
-#### Plugin/general
-
-- The plugin doesn't load on MacOS and wasn't tested on Linux (although MacOS and Linux versions are included in the download)
-- The plugin writes too many logs - there should be a way to turn logging off or keep to a minimum
-
 #### Operations
 
 - No VFR or GA operations
@@ -244,5 +239,10 @@ These are known limitations of the Alpha 1 release. All of them are in our roadm
 - When arriving and departing AI aircraft meet head-on on a taxiway, the arriving aircraft will taxi through the departing aircraft.
 - No real airline schedules
 - The demo schedules have fixed intervals and stop after a while (when all the inbound aircraft are landed and parked) - no turnaround happens.
+
+#### Plugin/general
+
+- The plugin doesn't load on MacOS and wasn't tested on Linux (although MacOS and Linux versions are included in the download)
+- The plugin writes too many logs - there should be a way to turn logging off or keep to a minimum
 
 We will continue maintaining and extending this list with the newly discovered issues.
