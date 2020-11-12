@@ -189,6 +189,11 @@ Talk to us in the **[AT&C thread at X-Plane.org forum](https://forums.x-plane.or
 
 These are known limitations of the Alpha 1 release. All of them are in our roadmap.
 
+#### Plugin/general
+
+- The plugin doesn't load on MacOS and wasn't tested on Linux (although MacOS and Linux versions are included in the download)
+- The plugin writes too many logs - there should be a way to turn logging off or keep to a minimum
+
 #### Operations
 
 - No VFR or GA operations
@@ -202,12 +207,17 @@ These are known limitations of the Alpha 1 release. All of them are in our roadm
 
 #### User flight
 
-- No speech recognition
-- No convenient UI for browsing communications transcript and selecting responses
+- No way to file a flight plan manually
+- No user interface for browsing communications transcript and selecting responses
 - If the user's pilot workflow is confused by an unexpected sequence of actions, there is no way back
-- Text-to-speech: the plugin simulates unique voices based on only one male and one female voice, even though your machine may have more voices installed
-- Text-to-speech: when tuning COM1 to a new frequency, the current transmission on that frequency is not heard
-- COM2 is not supported
+- Communication over COM2 is not supported
+
+#### Speech 
+
+- No speech recognition for the user to interact with ATC through voice
+- AI speech: the plugin simulates unique voices based on only one male and one female voice, even when more voices are installed on the machine
+- AI speech: when tuning COM1 to a different frequency, the current transmission on the new frequency is not heard; whereas current transmission on the old frequency continues to sound.
+- AI speech: no way of adjusting the volume
 
 #### ATC
 
