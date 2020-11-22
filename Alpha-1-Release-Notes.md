@@ -14,6 +14,7 @@ This release features:
 ### Requirements
 
 - Windows 10 (7+ should be OK but not tested)
+- Windows Speech settings: at least one male and one female English voices installed
 - X-Plane 11.50
 
 #### MacOS and Linux
